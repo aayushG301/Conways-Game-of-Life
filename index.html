@@ -1,5 +1,4 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -9,6 +8,7 @@
       content="An interactive implementation of Conway's Game of Life."
     />
     <title>Conway's Game of Life</title>
+
     <style>
       * {
         box-sizing: border-box;
@@ -36,6 +36,34 @@
         border: 1px solid #333;
         background: white;
       }
+
+      .controls {
+        display: flex;
+        gap: 12px;
+      }
+
+      button {
+        padding: 10px 24px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      #startBtn {
+        background: green;
+        color: white;
+      }
+
+      #pauseBtn {
+        background: #444;
+        color: white;
+      }
+
+      #resetBtn {
+        background: #444;
+        color: white;
+      }
     </style>
   </head>
 
@@ -43,6 +71,12 @@
     <h1>Conway's Game of Life</h1>
 
     <canvas id="gridCanvas" width="600" height="600"></canvas>
+
+    <div class="controls">
+      <button id="startBtn">Start</button>
+      <button id="pauseBtn">Pause</button>
+      <button id="resetBtn">Reset</button>
+    </div>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

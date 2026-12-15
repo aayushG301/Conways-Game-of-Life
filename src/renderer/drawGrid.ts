@@ -13,7 +13,7 @@ const drawGrid = (
       const y = row * cellSize;
 
       if (grid[row][col] === 1) {
-        ctx.fillStyle = "green";
+        ctx.fillStyle = "black";
       } else {
         ctx.fillStyle = "white";
       }
@@ -23,7 +23,7 @@ const drawGrid = (
   }
 
   ctx.lineWidth = 1;
-  ctx.strokeStyle = "black";
+  ctx.strokeStyle = "gray";
   ctx.beginPath();
 
   for (let col = 0; col <= grid[0].length; col++) {

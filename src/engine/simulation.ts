@@ -9,7 +9,7 @@ const nextGeneration = (grid: number[][]): number[][] => {
   for (let i = 0; i < m; i++) {
     for (let j = 0; j < n; j++) {
       const isAlive = grid[i][j] === 1;
-      let neighbours = countNeighbours(i, j, m, n, grid);
+      let neighbours = countNeighbours(i, j, grid);
       const status = applyRules(isAlive, neighbours);
       newGrid[i][j] = status ? 1 : 0;
     }
