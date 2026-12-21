@@ -1,51 +1,37 @@
-import drawGrid from "./drawGrid";
+import type { Grid } from "../types";
 
-type GridState = {
-  grid: number[][];
-};
+type CellHandler = (row: number, col: number) => void;
 
-const handleCellClick = (state: GridState, cellSize: number): void => {
-  const canvas = document.getElementById(
-    "gridCanvas",
-  ) as HTMLCanvasElement | null;
-
-  if (!canvas) {
-    console.error("Canvas element not found");
-    return;
-  }
-
-  const ctx = canvas.getContext("2d");
-
-  if (!ctx) {
-    console.error("Canvas rendering context unavailable");
-    return;
-  }
-
+/**
+ * Attaches a single click listener that maps a pointer position to a cell.
+ *
+ * The grid is read through `getGrid` on every click so the handler never holds
+ * a stale reference after the grid is replaced or resized, and the maths use
+ * the grid's own dimensions so CSS scaling and high-DPI backing stores are
+ * both handled correctly.
+ */
+const attachCellClick = (
+  canvas: HTMLCanvasElement,
+  getGrid: () => Grid,
+  onCell: CellHandler,
+): void => {
   canvas.addEventListener("click", (event: MouseEvent) => {
+    const grid = getGrid();
+    const rows = grid.length;
+    const cols = rows === 0 ? 0 : grid[0].length;
+
+    if (rows === 0 || cols === 0) return;
+
     const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
 
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
+    const col = Math.floor(((event.clientX - rect.left) / rect.width) * cols);
+    const row = Math.floor(((event.clientY - rect.top) / rect.height) * rows);
 
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
+    if (row < 0 || row >= rows || col < 0 || col >= cols) return;
 
-    const col = Math.floor((x * scaleX) / cellSize);
-    const row = Math.floor((y * scaleY) / cellSize);
-
-    if (
-      row < 0 ||
-      row >= state.grid.length ||
-      col < 0 ||
-      col >= state.grid[row].length
-    ) {
-      return;
-    }
-
-    state.grid[row][col] = state.grid[row][col] === 1 ? 0 : 1;
-
-    drawGrid(ctx, state.grid, cellSize);
+    onCell(row, col);
   });
 };
 
-export default handleCellClick;
+export default attachCellClick;
